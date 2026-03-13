@@ -16,7 +16,7 @@ __pycache__/
 venv/
 .venv/
 
-# Données brutes (si sensibles)
+# Données brutes
 # data/raw/
 
 # OS

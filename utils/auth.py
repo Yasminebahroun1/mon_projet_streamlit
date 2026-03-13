@@ -7,7 +7,8 @@ import hashlib
 import logging
 import streamlit as st
 
-# ── Journalisation ──────────────────────────────────────────────────────────
+# ── Journalisation ──────
+
 LOG_FILE = "app_audit.log"
 logging.basicConfig(
     filename=LOG_FILE,

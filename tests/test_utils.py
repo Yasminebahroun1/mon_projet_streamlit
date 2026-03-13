@@ -1,6 +1,5 @@
 """
 test_utils.py — Tests unitaires pour les fonctions utilitaires.
-Lancement : python -m pytest tests/
 """
 
 import sys
@@ -15,12 +14,13 @@ from utils.auth import check_password, USERS
 from utils.preprocessing import encode_features, split_data
 
 
-# ── Tests auth ───────────────────────────────────────────────────────────────
+# ── Tests auth ────
+
 def test_check_password_correct():
-    assert check_password("admin", "admin123") is True
+    assert check_password("ADMIN", "ADMIN") is True
 
 def test_check_password_wrong():
-    assert check_password("admin", "wrongpassword") is False
+    assert check_password("ADMIN", "wrongpassword") is False
 
 def test_check_password_unknown_user():
     assert check_password("unknown_user", "any_password") is False
@@ -29,7 +29,7 @@ def test_passwords_are_hashed():
     """Les mots de passe ne doivent jamais être stockés en clair."""
     for _, stored_hash in USERS.items():
         assert len(stored_hash) == 64, "Le hash SHA-256 doit faire 64 caractères"
-        assert stored_hash != "admin123", "Mot de passe en clair détecté !"
+        assert stored_hash != "ADMIN", "Mot de passe en clair détecté !"
 
 
 # ── Tests preprocessing ──────────────────────────────────────────────────────
@@ -58,7 +58,7 @@ def test_encode_features_columns():
 def test_split_data_sizes():
     df = make_sample_df()
     X_enc, y, _, _ = encode_features(df)
-    # Utiliser tout le dataset sans split pour ce petit exemple
+   
     X_train, X_test, y_train, y_test = split_data(X_enc, y, test_size=0.25)
     assert len(X_train) + len(X_test) == len(X_enc)
 

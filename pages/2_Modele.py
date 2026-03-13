@@ -48,6 +48,7 @@ def get_models():
     }
 
     # Sauvegarde du meilleur modèle
+    
     best = lr if metrics["lr"]["r2"] >= metrics["dt"]["r2"] else dt
     os.makedirs("models", exist_ok=True)
     joblib.dump({"model": best, "le_smoker": le_smoker, "le_region": le_region}, MODEL_PATH)
@@ -59,7 +60,8 @@ lr, dt, le_smoker, le_region, X_test, y_test, y_pred_lr, y_pred_dt, metrics = ge
 
 st.title("🤖 Modèle & Analyse des biais")
 
-# ── Comparaison des modèles ──────────────────────────────────────────────────
+# ── Comparaison des modèles ───────
+
 st.markdown("### Comparaison des modèles")
 col1, col2 = st.columns(2)
 
@@ -85,7 +87,8 @@ with col2:
         use_container_width=True
     )
 
-# ── Analyse des biais ────────────────────────────────────────────────────────
+# ── Analyse des biais ────
+
 st.markdown("---")
 st.markdown("### ⚖️ Analyse des biais")
 
@@ -121,7 +124,7 @@ with col4:
 - Remplacement possible de `smoker` par un indicateur de risque agrégé
     """)
 
-# ── Structure de l'arbre ────────────────────────────────────────────────────
+# ── Structure de l'arbre ───
 st.markdown("---")
 st.markdown("### Structure de l'arbre de décision")
 tree_text = export_text(dt, feature_names=["age", "bmi", "children", "smoker_enc", "region_enc"])

@@ -7,7 +7,8 @@ import datetime
 import streamlit as st
 from utils.auth import check_password, is_authenticated, logout, log_event
 
-# ── Configuration de la page ────────────────────────────────────────────────
+# ── Configuration de la page ────
+
 st.set_page_config(
     page_title="Health-InsurTech",
     page_icon="🏥",
@@ -16,7 +17,8 @@ st.set_page_config(
 )
 
 
-# ── Page de connexion avec consentement RGPD ────────────────────────────────
+# ── Page de connexion avec consentement RGPD ──────
+
 def show_login():
     st.markdown("""
     <div style='text-align:center; padding: 2rem 0 1rem;'>
@@ -26,6 +28,7 @@ def show_login():
     """, unsafe_allow_html=True)
 
     # Bandeau consentement RGPD obligatoire
+    
     with st.expander("📋 Politique de confidentialité & Consentement RGPD", expanded=True):
         st.markdown("""
 **Responsable du traitement :** Health-InsurTech
@@ -70,12 +73,11 @@ Contact : dpo@health-insurtech.fr
                 st.error("❌ Identifiants incorrects.")
                 log_event("LOGIN_FAILED", f"user={username}")
 
-        st.info("💡 Comptes démo : `admin / admin123` ou `demo / demo2024`")
+        st.info("💡 Compte : `ADMIN / ADMIN`")
 
 
-# ── Sidebar de navigation ────────────────────────────────────────────────────
-# Streamlit génère automatiquement le menu des pages depuis le dossier pages/
-# On ajoute uniquement les infos utilisateur et le bouton de déconnexion
+# ── Sidebar de navigation ─────
+
 def show_sidebar():
     with st.sidebar:
         st.markdown("### 🏥 Health-InsurTech")
@@ -86,7 +88,8 @@ def show_sidebar():
             st.rerun()
 
 
-# ── Page d'accueil ────────────────────────────────────────────────────────────
+# ── Page d'accueil ───
+
 def show_home():
     st.title("🏥 Health-InsurTech")
     st.markdown("### Bienvenue sur la plateforme d'estimation éthique des frais médicaux")
@@ -108,7 +111,7 @@ def show_home():
     """)
 
 
-# ── Point d'entrée ────────────────────────────────────────────────────────────
+# ── Point d'entrée ────
 if not is_authenticated():
     show_login()
 else:

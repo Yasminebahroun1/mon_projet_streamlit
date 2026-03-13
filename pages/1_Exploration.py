@@ -18,7 +18,7 @@ df = load_data(DATA_PATH)
 st.title("📊 Exploration des données")
 st.caption("Visualisation des corrélations entre l'IMC, l'âge et les frais médicaux.")
 
-# ── Métriques globales ──────────────────────────────────────────────────────
+# ── Métriques globales ─────
 col1, col2, col3, col4 = st.columns(4)
 col1.metric("Nombre de clients", f"{len(df):,}")
 col2.metric("Frais moyens / an", f"{df['charges'].mean():,.0f} €")
@@ -27,7 +27,8 @@ col4.metric("% Fumeurs", f"{(df['smoker'] == 'yes').mean() * 100:.0f}%")
 
 st.markdown("---")
 
-# ── Graphiques ──────────────────────────────────────────────────────────────
+# ── Graphiques ──────
+
 tab1, tab2, tab3, tab4 = st.tabs(["IMC & Frais", "Âge & Frais", "Distribution", "Par région"])
 
 with tab1:

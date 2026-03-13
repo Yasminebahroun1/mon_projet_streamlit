@@ -13,11 +13,11 @@ mon_projet_streamlit/
 │   └── 3_Resultats.py            # Simulateur + Confidentialité
 ├── .streamlit/
 │   ├── config.toml               # Configuration Streamlit
-│   └── secrets.toml              # Secrets (NE PAS committer)
+│   └── secrets.toml              # Secrets
 ├── data/
 │   ├── raw/                      # Données brutes
 │   │   └── insurance_data.csv
-│   └── processed/                # Données nettoyées (généré)
+│   └── processed/                # Données nettoyées
 ├── models/
 │   └── model.pkl                 # Meilleur modèle sauvegardé
 ├── utils/
@@ -47,7 +47,7 @@ streamlit run app.py
 ```
 
 Accès : **http://localhost:8501**
-Comptes démo : `admin / admin123` · `demo / demo2024`
+Compte  : `ADMIN / ADMIN`
 
 ---
 
@@ -61,13 +61,7 @@ python -m pytest tests/ -v
 
 ## Déploiement Streamlit Cloud
 
-1. Pousser le projet sur GitHub
-2. Aller sur [share.streamlit.io](https://share.streamlit.io)
-3. Sélectionner le dépôt, fichier principal : `app.py`
-4. Dans **Settings > Secrets**, coller le contenu de `.streamlit/secrets.toml`
-5. Cliquer **Deploy**
-
-URL publique HTTPS générée automatiquement.
+URL publique HTTPS : "https://monprojetapp-npgablp27zmiuuwwh2btay.streamlit.app/"
 
 ---
 

@@ -39,7 +39,8 @@ lr, dt, le_smoker, le_region, df = get_models_for_sim()
 
 tab_sim, tab_conf = st.tabs(["💶 Simulateur", "🔒 Confidentialité"])
 
-# ── Simulateur ───────────────────────────────────────────────────────────────
+# ── Simulateur ─────
+
 with tab_sim:
     st.title("💶 Simulateur de tarif")
     st.caption("Estimez vos frais médicaux annuels. Aucune donnée n'est conservée après la session.")
@@ -105,7 +106,8 @@ with tab_sim:
                   f"model={model_choice[:2]}, smoker={smoker}, age_range={'<40' if age < 40 else '>=40'}")
         st.caption("⚠️ Simulation à titre indicatif uniquement. Ne constitue pas un devis contractuel.")
 
-# ── Confidentialité ──────────────────────────────────────────────────────────
+# ── Confidentialité ─────
+
 with tab_conf:
     st.title("🔒 Confidentialité & Conformité RGPD")
     st.markdown("""
