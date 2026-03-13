@@ -1,0 +1,24 @@
+# Secrets 
+.streamlit/secrets.toml
+
+# Logs
+*.log
+app_audit.log
+
+# Modèles
+models/model.pkl
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+venv/
+.venv/
+
+# Données brutes (si sensibles)
+# data/raw/
+
+# OS
+.DS_Store
+Thumbs.db
