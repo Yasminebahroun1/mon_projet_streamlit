@@ -17,10 +17,10 @@ from utils.preprocessing import encode_features, split_data
 # ── Tests auth ────
 
 def test_check_password_correct():
-    assert check_password("ADMIN", "ADMIN") is True
+    assert check_password("admin", "ADMIN") is True
 
 def test_check_password_wrong():
-    assert check_password("ADMIN", "wrongpassword") is False
+    assert check_password("admin", "wrongpassword") is False
 
 def test_check_password_unknown_user():
     assert check_password("unknown_user", "any_password") is False

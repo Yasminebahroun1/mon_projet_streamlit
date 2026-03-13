@@ -73,7 +73,7 @@ Contact : dpo@health-insurtech.fr
                 st.error("❌ Identifiants incorrects.")
                 log_event("LOGIN_FAILED", f"user={username}")
 
-        st.info("💡 Compte : `ADMIN / ADMIN`")
+        st.info("💡 Compte : `admin / ADMIN`")
 
 
 # ── Sidebar de navigation ─────

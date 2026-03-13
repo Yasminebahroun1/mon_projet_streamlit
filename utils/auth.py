@@ -25,8 +25,7 @@ def log_event(event: str, details: str = "") -> None:
 
 # ── Utilisateurs (mots de passe hashés SHA-256) ─────────────────────────────
 USERS: dict[str, str] = {
-    "admin": hashlib.sha256("admin123".encode()).hexdigest(),
-    "demo":  hashlib.sha256("demo2024".encode()).hexdigest(),
+    "admin": hashlib.sha256("ADMIN".encode()).hexdigest(),
 }
 
 

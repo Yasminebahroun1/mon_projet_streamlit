@@ -47,7 +47,7 @@ streamlit run app.py
 ```
 
 Accès : **http://localhost:8501**
-Compte  : `ADMIN / ADMIN`
+Compte  : `admin / ADMIN`
 
 ---
 
